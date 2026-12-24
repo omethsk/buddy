@@ -1,0 +1,100 @@
+name: Timetable
+options:
+  bundleIdPrefix: com.osk
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Timetable:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    entitlements:
+      path: App/Timetable.entitlements
+      properties:
+        # Unsandboxed so Buddy can operate other apps (Claude) through Accessibility.
+        com.apple.security.app-sandbox: false
+        com.apple.security.files.user-selected.read-write: true
+        com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.network.client: true
+        com.apple.security.temporary-exception.iokit-user-client-class: [AppleSMCClient]
+        com.apple.security.temporary-exception.files.home-relative-path.read-only: [/]
+        com.apple.security.application-groups: [group.com.osk.timetable]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Buddy
+        CFBundleName: Buddy
+        LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: true
+        NSHumanReadableCopyright: ""
+        NSRemindersFullAccessUsageDescription: Buddy adds reminders you ask for to Apple Reminders.
+        NSRemindersUsageDescription: Buddy adds reminders you ask for to Apple Reminders.
+        NSCalendarsFullAccessUsageDescription: Buddy reads and adds calendar events you ask about.
+        NSCalendarsUsageDescription: Buddy reads and adds calendar events you ask about.
+        NSMicrophoneUsageDescription: Buddy listens when you talk to it.
+        NSSpeechRecognitionUsageDescription: Buddy turns what you say into text.
+        NSAppleEventsUsageDescription: Buddy controls music, volume, Shortcuts and other apps when you ask.
+        NSContactsUsageDescription: Buddy looks up people you mention.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.osk.timetable
+            CFBundleURLSchemes: [buddytimetable]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osk.timetable
+        PRODUCT_NAME: Buddy
+        PRODUCT_MODULE_NAME: Timetable
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: TimetableWidget
+  TimetableWidget:
+    type: app-extension
+    platform: macOS
+    sources: [Widget, Shared]
+    entitlements:
+      path: Widget/TimetableWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: [group.com.osk.timetable]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Timetable
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osk.timetable.widget
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
+  TimetableTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: Timetable
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.osk.timetable.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Buddy.app/Contents/MacOS/Buddy"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Timetable:
+    build:
+      targets: {Timetable: all, TimetableTests: [test]}
+    test:
+      targets: [TimetableTests]

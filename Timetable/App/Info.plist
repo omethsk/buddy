@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Buddy</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Buddy</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.osk.timetable</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>buddytimetable</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Buddy controls music, volume, Shortcuts and other apps when you ask.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Buddy reads and adds calendar events you ask about.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Buddy reads and adds calendar events you ask about.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Buddy looks up people you mention.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string></string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Buddy listens when you talk to it.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Buddy adds reminders you ask for to Apple Reminders.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Buddy adds reminders you ask for to Apple Reminders.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Buddy turns what you say into text.</string>
+</dict>
+</plist>
